@@ -1,0 +1,631 @@
+/* ============================================================
+   COUNTRY EXPLORER — style.css
+   ============================================================ */
+
+
+/* ============================================================
+   1. ROOT VARIABLES & RESET
+   ============================================================ */
+:root {
+  --primary:     #3b82f6;   /* Blue */
+  --primary-dark:#2563eb;
+  --dark:        #0f172a;
+  --dark2:       #1e293b;
+  --card-bg:     #1e293b;
+  --card-border: rgba(255,255,255,0.08);
+  --text:        #e2e8f0;
+  --text-muted:  #94a3b8;
+  --success:     #22c55e;
+  --danger:      #ef4444;
+  --warning:     #f59e0b;
+  --radius:      16px;
+  --transition:  all 0.25s ease;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+
+/* ============================================================
+   2. HEADER
+   ============================================================ */
+.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+  border-bottom: 1px solid var(--card-border);
+  padding: 48px 20px 40px;
+  text-align: center;
+}
+
+.header-inner { max-width: 800px; margin: 0 auto; }
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.logo i { color: var(--primary); font-size: 2.2rem; }
+
+.header-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+
+/* ============================================================
+   3. CONTROLS BAR
+   ============================================================ */
+.controls-bar {
+  background: var(--dark2);
+  border-bottom: 1px solid var(--card-border);
+  padding: 18px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.controls-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Search input wrapper */
+.search-wrapper {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  background: rgba(255,255,255,0.07);
+  border: 1.5px solid var(--card-border);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.95rem;
+  padding: 12px 40px 12px 40px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-input::placeholder { color: var(--text-muted); }
+.search-input:focus { border-color: var(--primary); background: rgba(59,130,246,0.1); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+
+/* Clear search X button */
+.clear-search {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 4px;
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.clear-search:hover { color: var(--danger); }
+.clear-search.hidden { display: none; }
+
+/* Region + Sort dropdowns */
+.filter-select {
+  background: rgba(255,255,255,0.07);
+  border: 1.5px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.9rem;
+  padding: 12px 14px;
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition);
+  min-width: 160px;
+}
+
+.filter-select:focus { border-color: var(--primary); }
+.filter-select option { background: #1e293b; }
+
+
+/* ============================================================
+   4. RESULTS BAR
+   ============================================================ */
+.results-bar {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.results-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.results-count { font-size: 0.85rem; color: var(--text-muted); }
+
+/* Favourites toggle button */
+.fav-toggle-btn {
+  background: transparent;
+  border: 1.5px solid var(--card-border);
+  color: var(--text-muted);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.fav-toggle-btn:hover, .fav-toggle-btn.active { border-color: #f43f5e; color: #f43f5e; }
+.fav-toggle-btn.active { background: rgba(244,63,94,0.1); }
+
+.fav-badge {
+  background: rgba(255,255,255,0.1);
+  border-radius: 99px;
+  padding: 1px 7px;
+  font-size: 0.72rem;
+}
+
+.fav-toggle-btn.active .fav-badge { background: rgba(244,63,94,0.25); }
+
+
+/* ============================================================
+   5. MAIN CONTENT AREA
+   ============================================================ */
+.main-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+
+/* ============================================================
+   6. LOADING SPINNER
+   ============================================================ */
+.spinner-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  gap: 20px;
+}
+
+/* Rotating circle spinner */
+.spinner {
+  width: 56px;
+  height: 56px;
+  border: 4px solid rgba(59,130,246,0.2);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.spinner-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+
+/* ============================================================
+   7. ERROR STATE
+   ============================================================ */
+.error-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+
+.error-state i {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 16px;
+  color: var(--danger);
+}
+
+.error-state h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+.error-state p  { font-size: 0.9rem; margin-bottom: 20px; }
+
+.retry-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.retry-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+
+/* ============================================================
+   8. COUNTRIES GRID
+   ============================================================ */
+.countries-grid {
+  display: grid;
+  /* auto-fill: create as many columns as fit.
+     minmax(260px, 1fr): each column is at least 260px wide,
+     but can grow to fill available space (1fr). */
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+
+/* ============================================================
+   9. COUNTRY CARD
+   ============================================================ */
+.country-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+  /* Entrance animation */
+  animation: cardIn 0.4s ease both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.country-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(59,130,246,0.4);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+}
+
+/* Flag image area */
+.card-flag-wrapper {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  background: #0f172a;
+  position: relative;
+}
+
+.card-flag {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.country-card:hover .card-flag { transform: scale(1.05); }
+
+/* Region badge overlaid on flag */
+.region-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(15,23,42,0.75);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.12);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Favourite heart button on card */
+.card-fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(15,23,42,0.75);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.card-fav-btn:hover { color: #f43f5e; border-color: #f43f5e; }
+.card-fav-btn.active { color: #f43f5e; background: rgba(244,63,94,0.2); }
+
+/* Card text content */
+.card-body {
+  padding: 18px;
+}
+
+.card-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Info rows: "Population: 1.4B" */
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.info-row i { color: var(--primary); font-size: 0.85rem; min-width: 14px; }
+.info-row span { font-weight: 500; color: var(--text); }
+
+
+/* ============================================================
+   10. NO RESULTS / EMPTY STATES
+   ============================================================ */
+.no-results {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+
+.no-results i { font-size: 3.5rem; display: block; margin-bottom: 16px; opacity: 0.4; }
+.no-results h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--text); }
+
+.hidden { display: none !important; }
+
+
+/* ============================================================
+   11. DETAIL MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-card {
+  background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Custom scrollbar for modal */
+.modal-card::-webkit-scrollbar { width: 5px; }
+.modal-card::-webkit-scrollbar-track { background: transparent; }
+.modal-card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 99px; }
+
+.modal-header {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 16px 0;
+}
+
+.modal-close, .modal-fav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.modal-close:hover { background: rgba(239,68,68,0.2); color: var(--danger); border-color: var(--danger); }
+.modal-fav-btn:hover, .modal-fav-btn.active { color: #f43f5e; border-color: #f43f5e; background: rgba(244,63,94,0.1); }
+
+.modal-body { padding: 0 28px 28px; }
+
+/* Flag in modal */
+.modal-flag {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  border: 1px solid var(--card-border);
+}
+
+.modal-country-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.modal-native-name {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* Detail grid: 2 columns */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.detail-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.detail-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+}
+
+.detail-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Borders & languages pills section */
+.modal-section-title {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tag {
+  background: rgba(59,130,246,0.15);
+  border: 1px solid rgba(59,130,246,0.25);
+  color: #93c5fd;
+  border-radius: 99px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.tag.lang {
+  background: rgba(34,197,94,0.12);
+  border-color: rgba(34,197,94,0.2);
+  color: #86efac;
+}
+
+
+/* ============================================================
+   12. BACK TO TOP
+   ============================================================ */
+.back-to-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(59,130,246,0.5);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: var(--transition);
+  z-index: 500;
+}
+
+.back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+.back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px) !important; }
+
+
+/* ============================================================
+   13. FOOTER
+   ============================================================ */
+.site-footer {
+  text-align: center;
+  padding: 24px 20px;
+  border-top: 1px solid var(--card-border);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.site-footer a { color: var(--primary); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+
+/* ============================================================
+   14. RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+  .controls-inner { flex-direction: column; }
+  .filter-select, .search-wrapper { width: 100%; min-width: unset; }
+  .countries-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .modal-body { padding: 0 18px 18px; }
+}
